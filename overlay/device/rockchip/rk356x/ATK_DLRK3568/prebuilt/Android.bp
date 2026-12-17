@@ -1,0 +1,15 @@
+cc_prebuilt_library_shared {
+    name: "libstdc++_vendor32",
+    vendor: true,
+    compile_multilib: "32",
+    multilib: {
+        lib32: {
+            srcs: ["libstdc++.so"],
+        },
+    },
+    stem: "libstdc++",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+}
