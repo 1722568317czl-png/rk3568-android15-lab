@@ -17,6 +17,12 @@
 | RKNN / NPU 说明 | `docs/rknn-ai.md` | RK3568 NPU 部署推荐与步骤 |
 | 硬件资料 | `docs/hardware.md` | 板级硬件清单 + 手机性能对比 |
 
+## 仓库内容
+
+- `overlay/kernel-6.1/` — SDK 的 **Linux 6.1.118 内核源码快照**（84,147 个 git 跟踪文件，约 1.3 GB；已包含 DTS / config 修改，不含 .o、vmlinux 等构建产物）
+- `overlay/device/` — ATK_DLRK3568 板级 device 配置（32-bit + init rc 修改）
+- `docs/` — 硬件与 RKNN 文档
+
 ## 使用（把 overlay 叠到本地 SDK）
 
 ```bash
@@ -44,7 +50,7 @@ lunch 2                 # ATK_DLRK3568-ap4a-userdebug
 - **LED**：`linux,default-trigger = "netdev"` + `CONFIG_LEDS_TRIGGER_NETDEV=y`，并由 init 在
   `sys.boot_completed=1` 时写 `device_name=wlan0`、`link=1`、`tx=1`、`rx=1`。
 - **刷 update.img 会清空 /data**：Wi‑Fi 配置、无线 adb 属性、已安装应用都要重新设置。
-- 这个仓库只包含板级补丁和文档，**不是完整的 Android 15 SDK**（整棵 SDK 上百 GB，不适合放进 GitHub）。
+- 仓库包含 `overlay/kernel-6.1` 的完整内核源码快照 + 板级 overlay + 文档，**不是完整的 Android 15 SDK**（整棵 SDK 上百 GB，其余部分未入库）。
 
 ## 更多
 
