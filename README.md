@@ -22,6 +22,29 @@
 - `overlay/kernel-6.1/` — SDK 的 **Linux 6.1.118 内核源码快照**（84,147 个 git 跟踪文件，约 1.3 GB；已包含 DTS / config 修改，不含 .o、vmlinux 等构建产物）
 - `overlay/device/` — ATK_DLRK3568 板级 device 配置（32-bit + init rc 修改）
 - `docs/` — 硬件与 RKNN 文档
+- `kernel-6.1` 分支 — 内核源码的 git 分支（根目录 = kernel-6.1 源码树），本地 SDK 内核已设 upstream，可直接 git pull / git push
+
+## 内核 Git 分支 `kernel-6.1`
+
+除了 `main` 上的快照（`overlay/kernel-6.1/`），仓库还有一个 **`kernel-6.1`** 分支：
+分支根目录就是 kernel-6.1 源码树，带 git 历史，可以直接提交 / 拉取。
+
+```bash
+cd ~/workspace/Android15/kernel-6.1   # 本地 SDK 的内核
+git checkout kernel-6.1               # 已切换，且已设置 upstream
+git remote -v                         # github -> git@github.com:1722568317czl-png/rk3568-android15-lab.git
+git pull
+# ... 改代码 ...
+git add -A && git commit -m "..."
+git push
+```
+
+历史（SDK 原来只有浅克隆的 1 个提交，已重建为自包含的两提交）：
+
+- `c8d96fb94` — ATK-DLRK3568 SDK kernel-6.1 base snapshot (upstream `fa8ddbe53`)
+- `8672bc759` — rk3568: alientek: use netdev trigger for the work LED (Wi-Fi activity)
+
+> `remote.github.fetch` 只配置了 kernel-6.1 分支，避免 `git pull` 时把 main 上的 1.3GB 快照也拉下来。
 
 ## 使用（把 overlay 叠到本地 SDK）
 
