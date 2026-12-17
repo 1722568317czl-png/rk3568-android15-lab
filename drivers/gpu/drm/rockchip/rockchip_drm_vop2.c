@@ -2223,6 +2223,9 @@ static void vop2_win_multi_area_disable(struct vop2_win *parent)
 	}
 }
 
+static inline bool vop2_cluster_sub_window(struct vop2_win *win);
+static inline bool vop2_multi_area_sub_window(struct vop2_win *win);
+
 static void vop2_win_disable(struct vop2_win *win, bool skip_splice_win)
 {
 	struct vop2 *vop2 = win->vop2;
